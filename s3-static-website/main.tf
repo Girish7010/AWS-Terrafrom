@@ -22,7 +22,7 @@ resource "aws_s3_bucket_policy" "public_read" {
   bucket = aws_s3_bucket.site.id
 
   policy = jsonencode({
-    Version   = "2012-10-17"
+    Version = "2012-10-17"
     Statement = [{
       Sid       = "PublicReadGetObject"
       Effect    = "Allow"
