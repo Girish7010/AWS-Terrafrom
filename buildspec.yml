@@ -1,30 +1,28 @@
+# AWS CodeBuild: test and package the Flask app.
+# Infrastructure is applied separately (see README) - auto-applying Terraform
+# from CodeBuild without remote state would create duplicate resources.
 version: 0.2
 
 phases:
   install:
     runtime-versions:
-      python: 3.8
+      python: 3.12
     commands:
-      - echo "Installing dependencies..."
-      - pip install -r requirements.txt
+      - pip install -r app/requirements-dev.txt
   pre_build:
     commands:
       - echo "Running unit tests..."
-      - pytest tests/ || echo "No tests found"
+      - cd app && python -m pytest -q && cd ..
   build:
     commands:
       - echo "Packaging application..."
       - mkdir -p output
-      - cp -r app.py requirements.txt output/
+      - cp app/app.py app/requirements.txt output/
   post_build:
     commands:
-      - echo "Build completed. Ready for deployment!"
-      # Optional: Terraform Infra update
-      - cd terraform
-      - terraform init -input=false
-      - terraform apply -auto-approve
+      - echo "Build completed."
 
 artifacts:
+  base-directory: output
   files:
     - '**/*'
-  base-directory: output

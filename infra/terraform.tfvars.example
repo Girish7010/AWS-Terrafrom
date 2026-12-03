@@ -1,0 +1,13 @@
+# Copy this file:  cp terraform.tfvars.example terraform.tfvars
+# Then change whatever you need. Everything here is optional.
+
+aws_region   = "us-east-1"
+project_name = "flaskapp"
+environment  = "dev"
+
+instance_type      = "t3.micro"
+enable_nat_gateway = false # true = EC2 in private subnet (+~$32/month)
+enable_rds         = true  # false = skip the database (faster & cheaper)
+
+# key_pair    = "my-existing-key"   # only if you want SSH
+# db_password = "SomethingStrong123" # leave out to auto-generate

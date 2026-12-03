@@ -1,27 +1,28 @@
-# Ignore Python virtual environment
+# Python
 venv/
+.venv/
 __pycache__/
+.pytest_cache/
 
-# Ignore Terraform state and cache
+# Terraform (commit .terraform.lock.hcl - it pins provider versions)
 .terraform/
-.terraform.lock.hcl
-terraform.tfstate
-terraform.tfstate.backup
 *.tfstate
 *.tfstate.*
+crash.log
+*.tfplan
 
-# Ignore local environment configs
+# Your real settings (may contain secrets). The .example file IS committed.
 *.tfvars
 *.tfvars.json
 
-# Ignore key files
+# Keys
 *.pem
 *.key
 *.cer
 
-# Ignore logs
+# Misc
 *.log
-
-# Ignore IDE/project files
 .vscode/
 .idea/
+.DS_Store
+output/
