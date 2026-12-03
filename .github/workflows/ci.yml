@@ -18,14 +18,15 @@ jobs:
   terraform:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         dir: [infra, s3-static-website]
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
-      - run: terraform fmt -check -recursive
-        working-directory: ${{ matrix.dir }}
       - run: terraform init -backend=false -input=false
         working-directory: ${{ matrix.dir }}
       - run: terraform validate
+        working-directory: ${{ matrix.dir }}
+      - run: terraform fmt -check -diff -recursive
         working-directory: ${{ matrix.dir }}
